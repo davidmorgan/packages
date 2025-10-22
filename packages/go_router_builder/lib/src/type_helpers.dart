@@ -225,9 +225,11 @@ String compareField(
 
 /// Gets the name of the `const` map generated to help encode [Enum] types.
 String enumMapName(InterfaceType type) =>
+    // ignore: experimental_member_use
     '_\$${type.element.displayName}EnumMap';
 
 /// Gets the name of the `const` map generated to help encode [Json] types.
+// ignore: experimental_member_use
 String jsonMapName(InterfaceType type) => type.element.displayName;
 
 String _stateValueAccess(
@@ -795,9 +797,12 @@ class _TypeHelperJson extends _TypeHelperWithHelper {
     }
 
     final FunctionType functionType = secondParam.type as FunctionType;
+    // ignore: experimental_member_use
     if (functionType.formalParameters.length != 1 ||
         functionType.returnType.getDisplayString() !=
+            // ignore: experimental_member_use
             type.element.typeParameters.first.displayName ||
+        // ignore: experimental_member_use
         functionType.formalParameters[0].type.getDisplayString() != 'Object?') {
       throw InvalidGenerationSourceError(
         'The parameter type '
